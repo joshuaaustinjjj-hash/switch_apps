@@ -37,7 +37,7 @@ LDFLAGS   = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir 
 PKGCONF  := $(DEVKITPRO)/portlibs/switch/bin/aarch64-none-elf-pkg-config
 PKGS     := SDL2_ttf sdl2
 CFLAGS   += $(shell $(PKGCONF) --cflags $(PKGS))
-LIBS     := $(shell $(PKGCONF) --libs $(PKGS)) -lnx
+LIBS     := $(shell $(PKGCONF) --libs $(PKGS)) -lnx -lm
 LIBDIRS  := $(PORTLIBS) $(LIBNX)
 
 #---------------------------------------------------------------------------------
