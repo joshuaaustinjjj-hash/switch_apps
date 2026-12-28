@@ -1,0 +1,33 @@
+name: Build Switch apps
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [snake, speedtest, sysinfo, controller, storage, files, timer, calculator, notes]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install libraries
+        run: |
+          dkp-pacman -Sy --noconfirm || true
+          for p in switch-pkg-config switch-sdl2 switch-sdl2_ttf switch-curl; do
+            dkp-pacman -S --noconfirm --needed $p || echo "could not install $p"
+          done
+
+      - name: Build ${{ matrix.app }}
+        working-directory: ${{ matrix.app }}
+        run: make
+
+      - name: Upload .nro
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-nro
+          path: ${{ matrix.app }}/${{ matrix.app }}.nro
